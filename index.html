@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Felices 11 Meses</title>
+    <style>
+        body {
+            background-color: #FDF3F4;
+            color: #4A4A4A;
+            font-family: 'Helvetica Neue', Arial, sans-serif;
+            margin: 0;
+            overflow-x: hidden;
+        }
+        
+        /* Animación de corazones flotantes en el fondo */
+        .heart {
+            position: absolute;
+            color: #FFB6C1;
+            font-size: 20px;
+            animation: float 6s linear infinite;
+            z-index: -1;
+            opacity: 0.6;
+        }
+        @keyframes float {
+            0% { transform: translateY(100vh) scale(0.5); opacity: 1; }
+            100% { transform: translateY(-10vh) scale(1.2); opacity: 0; }
+        }
+
+        /* Contenedor principal con efecto de aparición */
+        .container {
+            max-width: 500px;
+            margin: 40px auto;
+            padding: 20px;
+            text-align: center;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeUp 1.5s forwards;
+        }
+        @keyframes fadeUp {
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h1 {
+            color: #D87093;
+            font-weight: 300;
+            letter-spacing: 1px;
+            margin-bottom: 5px;
+        }
+
+        /* Botones interactivos */
+        .btn {
+            background-color: #D87093;
+            color: white;
+            border: none;
+            padding: 14px 28px;
+            border-radius: 30px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: transform 0.3s, background 0.3s;
+            margin-top: 20px;
+            box-shadow: 0 4px 15px rgba(216, 112, 147, 0.3);
+            font-family: inherit;
+        }
+        .btn:hover {
+            background-color: #C75B7A;
+            transform: scale(1.05);
+        }
+
+        /* Contenidos ocultos */
+        #hiddenContent, #videoContainer {
+            display: none;
+            animation: fadeIn 1.2s forwards;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .message {
+            background: white;
+            padding: 25px 20px;
+            border-radius: 16px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.03);
+            margin: 30px 0;
+            line-height: 1.6;
+            font-size: 1.05em;
+            text-align: left; /* Alineado a la izquierda para mejor lectura de la carta */
+        }
+
+        /* Efectos visuales para fotos */
+        .media-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr; /* Pone las fotos en dos columnas para que se vean mejor */
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+        .media-grid img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            transition: transform 0.3s;
+        }
+        .media-grid img:hover {
+            transform: scale(1.05);
+        }
+
+        /* FORMATO CELULAR PARA EL VIDEO (Estilo CapCut/TikTok) */
+        .phone-frame {
+            width: 260px; /* Ancho del celular */
+            height: 520px; /* Alto del celular (formato 9:16) */
+            margin: 30px auto;
+            border: 12px solid #222; /* Borde negro simulando el equipo */
+            border-radius: 35px; /* Bordes redondeados del celular */
+            position: relative;
+            background-color: #000;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+            overflow: hidden; /* Evita que el video se salga de los bordes curvos */
+        }
+        
+        /* Simulación del "notch" o cámara frontal del celular */
+        .phone-frame::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 20px;
+            background-color: #222;
+            border-bottom-left-radius: 15px;
+            border-bottom-right-radius: 15px;
+            z-index: 2;
+        }
+
+        .phone-frame video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover; /* Llena toda la pantalla del "celular" */
+            border-radius: 20px;
+        }
+    </style>
+</head>
+<body>
+
+    <script>
+        for (let i = 0; i < 15; i++) {
+            let heart = document.createElement('div');
+            heart.innerHTML = '❤';
+            heart.className = 'heart';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDuration = (Math.random() * 3 + 4) + 's';
+            heart.style.animationDelay = Math.random() * 2 + 's';
+            document.body.appendChild(heart);
+        }
+    </script>
+
+    <div class="container">
+        <h1>Felices 11 meses mi amor!!!</h1>
+        <p style="color: #888;">Tengo una pequeña sorpresa para ti bebesita...</p>
+        
+        <button id="revealBtn" class="btn" onclick="revelarSorpresa()">Toca aquí para abrirla</button>
+
+        <div id="hiddenContent">
+            <div class="message">
+                <p>¿Sabias que ahora que eres mi novia mi dia favorito de cada mes es el dia 2? 💕</p>
+                <p>Este es el último mes que nos faltaba cumplir de novios pequeña, el tiempo y los días pasan demasiado rápido corazón. Te doy las gracias por todo, por ser la mejor novia del mundo que Diosito me puso en mi camino, siempre diré que eres lo mas bonito que le pasó a mi vida y lo afortunado que soy de tenerte conmigo, eres la persona y la compañía de vida que siempre soñé tener, gracias por siempre escucharme y estar ahí para mi en todo momento, quisiera que nuestros ratos de estar juntos jamás terminen pero se que tenemos mucho futuro por delante, quiero que sepas que disfruto cada segundo de ti a mi lado, me encanta estar siempre contigo, eres simplemente mi lugar seguro y favorito mi amor.</p>
+                <p>Este mes es algo distinto a una cartita, pero que siempre vas a tener en disposición para que recuerdes lo mucho que te amo y que jamás permitas que te amen menos, más no porque nadie en este mundo y universo verá tanto amor por ti como lo derramo yo amor, se que a veces tengo mis errores pero no quiero que jamás te separes de mí, por eso día tras día voy a dar siempre lo mejor de mí, para estar JUNTOS DE POR VIDA, hasta viejitos con nuestros dos hermosos hijos.</p>
+                <p>FELICES 11 MESES MI AMOR, RECUERDA SIEMPRE QUE SERÁS MI DESEO DE TODOS MIS 11:11.</p>
+                <p>TE AMO MILES DE MILLONESSSSSSSSSSSSSSSSS &lt;3</p>
+            </div>
+
+            <div class="media-grid">
+                <img src="foto1.jpeg" alt="Nosotrosss<3">
+                <img src="foto2.jpeg" alt="Nuestro pasatiempo favorito">
+                <img src="foto3.jpg" alt="Nuestra primer foto">
+                <img src="foto4.jpg" alt="Como empezo todo">
+            </div>
+
+            <button id="revealVideoBtn" class="btn" onclick="revelarVideo()">Te tengo otra sorpresitaaa...</button>
+
+            <div id="videoContainer">
+                <div class="phone-frame">
+                    <video controls>
+                        <source src="nuestro_video.mp4" type="video/mp4">
+                        Tu navegador no soporta el video.
+                    </video>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function revelarSorpresa() {
+            document.getElementById('revealBtn').style.display = 'none';
+            document.getElementById('hiddenContent').style.display = 'block';
+        }
+
+        function revelarVideo() {
+            document.getElementById('revealVideoBtn').style.display = 'none';
+            document.getElementById('videoContainer').style.display = 'block';
+            
+            // Esto hace que la pantalla se deslice automáticamente hacia abajo para ver el video
+            setTimeout(() => {
+                document.getElementById('videoContainer').scrollIntoView({ behavior: 'smooth' });
+            }, 100);
+        }
+    </script>
+
+</body>
+</html>
